@@ -19,7 +19,7 @@ export class User{
 
     static create(name: string, email: string): User{
         const cleanName = name.trim();
-        const cleanEmail = email.trim().toLowerCase();
+        const cleanEmail = User.normalizeEmail(email);
 
         if(!cleanName) throw new ValidationError('El nombre es obligatorio');
         if(!cleanEmail.includes('@')) throw new ValidationError('El email debe de incluir un @');
@@ -27,4 +27,7 @@ export class User{
         return new User(cleanName, cleanEmail);
     }
 
+    static normalizeEmail(email:string) {
+        return email.trim().toLowerCase();
+    }
 }
