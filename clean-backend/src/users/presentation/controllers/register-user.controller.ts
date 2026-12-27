@@ -9,10 +9,12 @@ export class RegisterUserController {
         this.registerUserUseCase = registerUserUseCase;
     }
 
-    async handle(input: RegisterUserInput){
+    async handle(input: RegisterUserInput) {
         return this.registerUserUseCase.execute(
-            input.name,
-            input.email
+            {
+                name: input.name,
+                email: input.email,
+            }
         );
     }
 }

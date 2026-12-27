@@ -15,7 +15,7 @@ describe('InMemoryUserRepository', () => {
 
     test('Guarda un usuario y lo recupera por su email', async () => {
         const repository = new InMemoryUserRepository();
-        const user = User.create('Juan Pérez', 'juan@example.com');
+        const user = User.create({ name: 'Juan Pérez', email: 'juan@example.com' }, 'id-1');
 
         await repository.save(user);
         const found = await repository.findByEmail('juan@example.com');
@@ -25,19 +25,19 @@ describe('InMemoryUserRepository', () => {
 
     test('Rechaza guardar un email ya registrado', async () => {
         const repository = new InMemoryUserRepository();
-        await repository.save(User.create('Juan Pérez', 'juan@example.com'));
+        await repository.save(User.create({ name: 'Juan Pérez', email: 'juan@example.com' }, 'id-1'));
 
-        const duplicate = User.create('Pedro García', 'juan@example.com');
+        const duplicate = User.create({ name: 'Pedro García', email: 'juan@example.com' }, 'id-2');
 
         await expect(repository.save(duplicate)).rejects.toThrow(new ConflictError('El email ya está registrado'));
     });
 
     test('Conserva el usuario original tras un intento de guardado duplicado', async () => {
         const repository = new InMemoryUserRepository();
-        const original = User.create('Juan Pérez', 'juan@example.com');
+        const original = User.create({ name: 'Juan Pérez', email: 'juan@example.com' }, 'id-1');
         await repository.save(original);
 
-        await repository.save(User.create('Pedro García', 'juan@example.com')).catch(() => {});
+        await repository.save(User.create({ name: 'Pedro García', email: 'juan@example.com' }, 'id-2')).catch(() => {});
 
         const found = await repository.findByEmail('juan@example.com');
         expect(found).toBe(original);
@@ -48,7 +48,7 @@ describe('InMemoryUserRepository', () => {
         const repositoryA = new InMemoryUserRepository();
         const repositoryB = new InMemoryUserRepository();
 
-        await repositoryA.save(User.create('Juan Pérez', 'juan@example.com'));
+        await repositoryA.save(User.create({ name: 'Juan Pérez', email: 'juan@example.com' }, 'id-1'));
 
         expect(await repositoryB.findByEmail('juan@example.com')).toBeUndefined();
     });
