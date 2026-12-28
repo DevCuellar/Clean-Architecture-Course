@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { Screen } from '@/shared/presentation/components/garantias/screen';
 import { Segmented } from '@/shared/presentation/components/garantias/segmented';
 import { Chip } from '@/shared/presentation/components/garantias/chip';
@@ -51,10 +52,7 @@ export default function ComprasScreen() {
 
       {/* Buscador */}
       <View style={styles.searchBar}>
-        <View style={styles.magnifier}>
-          <View style={styles.magnifierGlass} />
-          <View style={styles.magnifierHandle} />
-        </View>
+        <Icon name="search-outline" size={18} color={Palette.textSecondary} />
         <TextInput
           value={query}
           onChangeText={setQuery}
@@ -100,7 +98,8 @@ export default function ComprasScreen() {
           {results.length} {results.length === 1 ? 'compra' : 'compras'}
         </Text>
         {filtersActive && (
-          <Pressable onPress={clearFilters}>
+          <Pressable onPress={clearFilters} style={styles.clearButton}>
+            <Icon name="close-circle-outline" size={15} color={Palette.green} />
             <Text style={styles.clear}>Limpiar filtros</Text>
           </Pressable>
         )}
@@ -148,26 +147,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 46,
   },
-  magnifier: {
-    width: 16,
-    height: 16,
-  },
-  magnifierGlass: {
-    width: 11,
-    height: 11,
-    borderRadius: 6,
-    borderWidth: 1.6,
-    borderColor: Palette.textSecondary,
-  },
-  magnifierHandle: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    width: 6,
-    height: 1.6,
-    backgroundColor: Palette.textSecondary,
-    transform: [{ rotate: '45deg' }],
-  },
   searchInput: {
     flex: 1,
     fontFamily: Font.sans,
@@ -200,6 +179,11 @@ const styles = StyleSheet.create({
     fontFamily: Font.sans,
     fontSize: 13,
     color: Palette.textSecondary,
+  },
+  clearButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
   clear: {
     fontFamily: Font.sans,
