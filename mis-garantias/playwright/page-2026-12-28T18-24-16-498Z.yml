@@ -1,0 +1,220 @@
+- generic [ref=f4e9]:
+  - generic [ref=f4e10]:
+    - generic [ref=f4e16]:
+      - generic [ref=f4e17]:
+        - generic [ref=f4e18]: 28 DIC 2026
+        - generic [ref=f4e19]: Tus garantías
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]: Dinero protegido
+        - generic [ref=f4e22]: $4.049.940
+        - generic [ref=f4e23]: en 6 garantías activas de 8 compras
+        - generic [ref=f4e28]:
+          - generic [ref=f4e29]: ● 5 vigentes
+          - generic [ref=f4e30]: ● 1 por vencer
+          - generic [ref=f4e31]: ● 2 vencidas
+      - generic [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - generic [ref=f4e34]: "1"
+          - generic [ref=f4e35]: vencen este mes
+        - generic [ref=f4e36]:
+          - generic [ref=f4e37]: "0"
+          - generic [ref=f4e38]: avisos en los próximos 30 días
+      - generic [ref=f4e39]:
+        - generic [ref=f4e40]: Próximos vencimientos
+        - generic [ref=f4e41] [cursor=pointer]: Ver todas
+      - generic [ref=f4e43]:
+        - generic [ref=f4e44] [cursor=pointer]:
+          - generic [ref=f4e45]: TEC
+          - generic [ref=f4e47]:
+            - generic [ref=f4e48]: MacBook Air M3
+            - generic [ref=f4e49]: Apple Store · vence 30 dic 2026
+          - generic [ref=f4e50]:
+            - generic [ref=f4e51]: Por vencer
+            - generic [ref=f4e53]: en 2 d
+        - generic [ref=f4e54] [cursor=pointer]:
+          - generic [ref=f4e55]: TEC
+          - generic [ref=f4e57]:
+            - generic [ref=f4e58]: iPhone 16
+            - generic [ref=f4e59]: Entel · vence 28 jun 2027
+          - generic [ref=f4e60]:
+            - generic [ref=f4e61]: Vigente
+            - generic [ref=f4e63]: en 6 m
+        - generic [ref=f4e64] [cursor=pointer]:
+          - generic [ref=f4e65]: ELE
+          - generic [ref=f4e67]:
+            - generic [ref=f4e68]: Refrigerador Samsung No Frost
+            - generic [ref=f4e69]: Falabella · vence 28 nov 2027
+          - generic [ref=f4e70]:
+            - generic [ref=f4e71]: Vigente
+            - generic [ref=f4e73]: en 11 m
+        - generic [ref=f4e74] [cursor=pointer]:
+          - generic [ref=f4e75]: ELE
+          - generic [ref=f4e77]:
+            - generic [ref=f4e78]: Lavadora LG 9 kg
+            - generic [ref=f4e79]: Ripley · vence 28 feb 2028
+          - generic [ref=f4e80]:
+            - generic [ref=f4e81]: Vigente
+            - generic [ref=f4e83]: en 14 m
+        - generic [ref=f4e84] [cursor=pointer]:
+          - generic [ref=f4e85]: DEP
+          - generic [ref=f4e87]:
+            - generic [ref=f4e88]: Bicicleta Trek Marlin 5
+            - generic [ref=f4e89]: Trek Store · vence 28 abr 2028
+          - generic [ref=f4e90]:
+            - generic [ref=f4e91]: Vigente
+            - generic [ref=f4e93]: en 16 m
+    - generic [ref=f4e99]:
+      - generic [ref=f4e100]: Compras
+      - textbox "Buscar producto o tienda" [ref=f4e105]
+      - generic [ref=f4e106]:
+        - generic [ref=f4e107] [cursor=pointer]: Todas
+        - generic [ref=f4e109] [cursor=pointer]: Vigente
+        - generic [ref=f4e111] [cursor=pointer]: Por vencer
+        - generic [ref=f4e113] [cursor=pointer]: Vencida
+      - generic [ref=f4e115]:
+        - generic [ref=f4e116]: Categoría
+        - generic [ref=f4e118]:
+          - generic [ref=f4e119] [cursor=pointer]: Todas
+          - generic [ref=f4e121] [cursor=pointer]: Deportes
+          - generic [ref=f4e123] [cursor=pointer]: Electrodomésticos
+          - generic [ref=f4e125] [cursor=pointer]: Herramientas
+          - generic [ref=f4e127] [cursor=pointer]: Hogar
+          - generic [ref=f4e129] [cursor=pointer]: Otros
+          - generic [ref=f4e131] [cursor=pointer]: Tecnología
+      - generic [ref=f4e133]:
+        - generic [ref=f4e134]: Tienda
+        - generic [ref=f4e136]:
+          - generic [ref=f4e137] [cursor=pointer]: Todas
+          - generic [ref=f4e139] [cursor=pointer]: Apple Store
+          - generic [ref=f4e141] [cursor=pointer]: Entel
+          - generic [ref=f4e143] [cursor=pointer]: Falabella
+          - generic [ref=f4e145] [cursor=pointer]: Homy
+          - generic [ref=f4e147] [cursor=pointer]: Paris
+          - generic [ref=f4e149] [cursor=pointer]: Ripley
+          - generic [ref=f4e151] [cursor=pointer]: Sodimac
+          - generic [ref=f4e153] [cursor=pointer]: Trek Store
+      - generic [ref=f4e155]: 8 compras
+      - generic [ref=f4e157]:
+        - generic [ref=f4e158] [cursor=pointer]:
+          - generic [ref=f4e159]: TEC
+          - generic [ref=f4e161]:
+            - generic [ref=f4e162]: MacBook Air M3
+            - generic [ref=f4e163]: Apple Store · $1.299.990
+          - generic [ref=f4e164]:
+            - generic [ref=f4e165]: Por vencer
+            - generic [ref=f4e167]: en 2 d
+        - generic [ref=f4e168] [cursor=pointer]:
+          - generic [ref=f4e169]: TEC
+          - generic [ref=f4e171]:
+            - generic [ref=f4e172]: iPhone 16
+            - generic [ref=f4e173]: Entel · $999.990
+          - generic [ref=f4e174]:
+            - generic [ref=f4e175]: Vigente
+            - generic [ref=f4e177]: en 6 m
+        - generic [ref=f4e178] [cursor=pointer]:
+          - generic [ref=f4e179]: ELE
+          - generic [ref=f4e181]:
+            - generic [ref=f4e182]: Refrigerador Samsung No Frost
+            - generic [ref=f4e183]: Falabella · $649.990
+          - generic [ref=f4e184]:
+            - generic [ref=f4e185]: Vigente
+            - generic [ref=f4e187]: en 11 m
+        - generic [ref=f4e188] [cursor=pointer]:
+          - generic [ref=f4e189]: ELE
+          - generic [ref=f4e191]:
+            - generic [ref=f4e192]: Lavadora LG 9 kg
+            - generic [ref=f4e193]: Ripley · $459.990
+          - generic [ref=f4e194]:
+            - generic [ref=f4e195]: Vigente
+            - generic [ref=f4e197]: en 14 m
+        - generic [ref=f4e198] [cursor=pointer]:
+          - generic [ref=f4e199]: DEP
+          - generic [ref=f4e201]:
+            - generic [ref=f4e202]: Bicicleta Trek Marlin 5
+            - generic [ref=f4e203]: Trek Store · $549.990
+          - generic [ref=f4e204]:
+            - generic [ref=f4e205]: Vigente
+            - generic [ref=f4e207]: en 16 m
+        - generic [ref=f4e208] [cursor=pointer]:
+          - generic [ref=f4e209]: HER
+          - generic [ref=f4e211]:
+            - generic [ref=f4e212]: Taladro Bosch GSB 13
+            - generic [ref=f4e213]: Sodimac · $89.990
+          - generic [ref=f4e214]:
+            - generic [ref=f4e215]: Vigente
+            - generic [ref=f4e217]: en 21 m
+        - generic [ref=f4e218] [cursor=pointer]:
+          - generic [ref=f4e219]: TEC
+          - generic [ref=f4e221]:
+            - generic [ref=f4e222]: Audífonos Sony WH-1000XM5
+            - generic [ref=f4e223]: Paris · $329.990
+          - generic [ref=f4e224]:
+            - generic [ref=f4e225]: Vencida
+            - generic [ref=f4e227]: hace 183 d
+        - generic [ref=f4e228] [cursor=pointer]:
+          - generic [ref=f4e229]: HOG
+          - generic [ref=f4e231]:
+            - generic [ref=f4e232]: Sofá modular 3 cuerpos
+            - generic [ref=f4e233]: Homy · $789.990
+          - generic [ref=f4e234]:
+            - generic [ref=f4e235]: Vencida
+            - generic [ref=f4e237]: hace 122 d
+    - generic [ref=f4e256]:
+      - generic [ref=f4e257]: Ajustes
+      - generic [ref=f4e258]:
+        - generic [ref=f4e259]: Preferencias
+        - generic [ref=f4e260]:
+          - generic [ref=f4e261]:
+            - generic [ref=f4e262]:
+              - generic [ref=f4e263]: Moneda
+              - generic [ref=f4e264]: $1.299.990
+            - generic [ref=f4e265]:
+              - generic [ref=f4e266] [cursor=pointer]: CLP
+              - generic [ref=f4e268] [cursor=pointer]: USD
+              - generic [ref=f4e270] [cursor=pointer]: EUR
+              - generic [ref=f4e272] [cursor=pointer]: MXN
+          - generic [ref=f4e274]:
+            - generic [ref=f4e275]: Tema
+            - generic [ref=f4e277]:
+              - generic [ref=f4e278] [cursor=pointer]: Claro
+              - generic [ref=f4e280] [cursor=pointer]: Oscuro
+      - generic [ref=f4e282]:
+        - generic [ref=f4e283]: Nuevas compras
+        - generic [ref=f4e284]:
+          - generic [ref=f4e285]:
+            - generic [ref=f4e286]: Garantía por defecto
+            - generic [ref=f4e288]:
+              - generic [ref=f4e289] [cursor=pointer]: 6 meses
+              - generic [ref=f4e291] [cursor=pointer]: 12 meses
+              - generic [ref=f4e293] [cursor=pointer]: 24 meses
+              - generic [ref=f4e295] [cursor=pointer]: 36 meses
+          - generic [ref=f4e297]:
+            - generic [ref=f4e298]:
+              - generic [ref=f4e299]: Avisar 30 días antes
+              - generic [ref=f4e300]: Antes de que venza la garantía
+            - generic [ref=f4e301] [cursor=pointer]
+          - generic [ref=f4e303]:
+            - generic [ref=f4e304]:
+              - generic [ref=f4e305]: Avisar 7 días antes
+              - generic [ref=f4e306]: Antes de que venza la garantía
+            - generic [ref=f4e307] [cursor=pointer]
+      - generic [ref=f4e309]:
+        - generic [ref=f4e310]: Tus datos
+        - generic [ref=f4e311]:
+          - generic [ref=f4e312] [cursor=pointer]:
+            - generic [ref=f4e313]: Crear respaldo
+            - generic [ref=f4e314]: 8 compras
+          - generic [ref=f4e315] [cursor=pointer]: Restaurar respaldo…
+          - generic [ref=f4e317] [cursor=pointer]: Restaurar datos de ejemplo
+  - generic [ref=f4e238]:
+    - generic [ref=f4e239]:
+      - generic [ref=f4e240] [cursor=pointer]:
+        - generic [ref=f4e241]: ◐
+        - generic [ref=f4e242]: Resumen
+      - generic [ref=f4e243] [cursor=pointer]:
+        - generic [ref=f4e244]: ≡
+        - generic [ref=f4e245]: Compras
+      - generic [ref=f4e319] [cursor=pointer]:
+        - generic [ref=f4e320]: ⚙
+        - generic [ref=f4e321]: Ajustes
+    - generic "Nueva compra" [ref=f4e249] [cursor=pointer]: +
