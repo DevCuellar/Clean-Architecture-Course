@@ -18,6 +18,7 @@ import { useStores, useCreateStore } from '@/stores/presentation/hooks/use-store
 import { useCreateProduct } from '@/products/presentation/hooks/use-products';
 import { useCreateWarranty } from '@/warranties/presentation/hooks/use-warranties';
 import { useSettings } from '@/settings/presentation/hooks/use-settings';
+import { pickReceiptImage } from '@/attachments/presentation/lib/pick-receipt-image';
 import { useToday } from '@/shared/presentation/composition/container-context';
 import { formatDate } from '@/shared/presentation/lib/format';
 import { addMonths, compareIsoDate, isValidIsoDate } from '@/shared/domain/value-objects/iso-date';
@@ -59,6 +60,25 @@ export default function NuevaCompraModal() {
   const close = () => {
     reset({ date: today, months: defaultWarrantyMonths });
     router.back();
+  };
+
+  // Abre el selector real del sistema. Si el usuario elige una imagen, guarda sus datos en el store y pasa al
+  // paso "leyendo" (OCR simulado); si cancela, no hace nada; si deniega el permiso, avisa con un toast.
+  const pickGallery = async () => {
+    const picked = await pickReceiptImage();
+    if (picked.status === 'denied') {
+      flash('Permite el acceso a tus fotos para adjuntar el recibo');
+      return;
+    }
+    if (picked.status === 'cancelled') return;
+    setForm({
+      receipt: true,
+      receiptUri: picked.fileUri,
+      receiptName: picked.fileName,
+      receiptMime: picked.mimeType,
+      receiptSize: picked.sizeBytes,
+    });
+    setStep('leyendo');
   };
 
   const validate = (): Partial<Record<keyof NewPurchaseForm, string>> => {
@@ -109,7 +129,7 @@ export default function NuevaCompraModal() {
     }
   };
 
-  if (step === 'fuente') return <SourceStep onClose={close} onCamera={() => setStep('camara')} onGallery={() => setStep('galeria')} onManual={() => setStep('form')} />;
+  if (step === 'fuente') return <SourceStep onClose={close} onCamera={() => setStep('camara')} onGallery={pickGallery} onManual={() => setStep('form')} />;
   if (step === 'camara') return <CameraStep onBack={() => setStep('fuente')} onCapture={() => setStep('leyendo')} />;
   if (step === 'galeria') return <GalleryStep onBack={() => setStep('fuente')} onPick={() => setStep('leyendo')} />;
   if (step === 'leyendo') return <ReadingStep />;
