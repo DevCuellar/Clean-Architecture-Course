@@ -51,7 +51,7 @@ export async function pickReceiptImage(): Promise<PickedReceipt> {
   // El tamaño puede no venir en el asset; lo completamos desde el archivo ya copiado.
   let sizeBytes = asset.fileSize ?? 0;
   if (!sizeBytes) {
-    const info = await FileSystem.getInfoAsync(destUri, { size: true });
+    const info = await FileSystem.getInfoAsync(destUri);
     if (info.exists && typeof info.size === 'number') sizeBytes = info.size;
   }
 
