@@ -18,6 +18,9 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# playwright
+playwright/
+
 # Metro
 .metro-health-check*
 
@@ -44,6 +47,10 @@ example
 # generated native folders
 /ios
 /android
+
+# artefactos de verificación con Playwright (capturas, snapshots, logs)
+/playwright
+
 # @generated expo skills start
 .claude/skills/expo-sqlite
 # @generated expo skills end
