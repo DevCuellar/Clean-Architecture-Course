@@ -1,0 +1,207 @@
+{
+  "app": "Garantías App",
+  "description": "Modelo de datos local-first para un solo usuario. 7 entidades persistidas + 1 configuración (Settings).",
+  "conventions": {
+    "primaryKey": "id: string (UUID generado vía IdGenerator)",
+    "dates": "IsoDate = string ISO-8601",
+    "money": "Montos en centavos (enteros)",
+    "optionalFields": "Campos con required=false son opcionales (equivale a 'campo?:' en TypeScript)",
+    "aggregateRoot": "Product es la raíz de agregado"
+  },
+  "valueObjects": {
+    "IsoDate": {
+      "type": "string",
+      "format": "ISO-8601"
+    },
+    "CurrencyCode": {
+      "type": "string",
+      "format": "ISO-4217",
+      "example": "USD"
+    },
+    "Money": {
+      "type": "object",
+      "fields": {
+        "amountCents": { "type": "number", "description": "Entero en centavos" },
+        "currency": { "type": "CurrencyCode" }
+      },
+      "assumed": true,
+      "note": "Estructura interna supuesta; el diagrama solo indica que es un value object y que los montos van en centavos."
+    },
+    "AttachmentOwner": {
+      "type": "enum",
+      "values": ["product", "warranty", "claim"]
+    },
+    "AttachmentKind": {
+      "type": "enum",
+      "values": ["ticket", "invoice", "policy", "manual", "photo"],
+      "note": "Ticket, factura, póliza, manual, foto."
+    },
+    "WarrantyType": {
+      "type": "enum",
+      "values": ["manufacturer", "store", "extended"],
+      "assumed": true,
+      "note": "Valores supuestos; el diagrama no los especifica."
+    },
+    "ReminderStatus": {
+      "type": "enum",
+      "values": ["scheduled", "sent", "cancelled"],
+      "assumed": true,
+      "note": "Valores supuestos; el diagrama no los especifica."
+    },
+    "ClaimStatus": {
+      "type": "enum",
+      "values": ["open", "in_progress", "resolved", "rejected"],
+      "assumed": true,
+      "note": "Valores supuestos; el diagrama no los especifica."
+    },
+    "Theme": {
+      "type": "enum",
+      "values": ["system", "light", "dark"]
+    }
+  },
+  "entities": [
+    {
+      "name": "Category",
+      "table": "categories",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "icon", "type": "string", "required": true, "note": "Nombre de SF Symbol" },
+        { "name": "color", "type": "string", "required": true, "note": "Color #hex" },
+        { "name": "defaultWarrantyMonths", "type": "number", "required": true },
+        { "name": "isSystem", "type": "boolean", "required": true },
+        { "name": "createdAt", "type": "IsoDate", "required": true }
+      ],
+      "seed": ["Electrónica", "Hogar", "Electrodomésticos", "Vehículos"],
+      "notes": "Las categorías con isSystem=true vienen de la semilla inicial."
+    },
+    {
+      "name": "Product",
+      "table": "products",
+      "aggregateRoot": true,
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "brand", "type": "string", "required": false },
+        { "name": "model", "type": "string", "required": false },
+        { "name": "serialNumber", "type": "string", "required": false },
+        { "name": "categoryId", "type": "string", "required": true, "foreignKey": "Category.id" },
+        { "name": "storeId", "type": "string", "required": false, "foreignKey": "Store.id" },
+        { "name": "purchaseDate", "type": "IsoDate", "required": true },
+        { "name": "purchasePrice", "type": "Money", "required": false },
+        { "name": "imageUri", "type": "string", "required": false },
+        { "name": "notes", "type": "string", "required": false },
+        { "name": "createdAt", "type": "IsoDate", "required": true },
+        { "name": "updatedAt", "type": "IsoDate", "required": true }
+      ]
+    },
+    {
+      "name": "Store",
+      "table": "stores",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "website", "type": "string", "required": false },
+        { "name": "phone", "type": "string", "required": false },
+        { "name": "email", "type": "string", "required": false },
+        { "name": "address", "type": "string", "required": false },
+        { "name": "createdAt", "type": "IsoDate", "required": true }
+      ],
+      "notes": "Tienda o vendedor. Se reutiliza entre productos y alimenta el autocompletado."
+    },
+    {
+      "name": "Warranty",
+      "table": "warranties",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "productId", "type": "string", "required": true, "foreignKey": "Product.id" },
+        { "name": "type", "type": "WarrantyType", "required": true },
+        { "name": "provider", "type": "string", "required": true },
+        { "name": "startDate", "type": "IsoDate", "required": true },
+        { "name": "durationMonths", "type": "number", "required": true },
+        { "name": "endDate", "type": "IsoDate", "required": true, "computed": "startDate + durationMonths" },
+        { "name": "policyNumber", "type": "string", "required": false },
+        { "name": "coverage", "type": "string", "required": false },
+        { "name": "contactPhone", "type": "string", "required": false },
+        { "name": "contactEmail", "type": "string", "required": false },
+        { "name": "isArchived", "type": "boolean", "required": true },
+        { "name": "createdAt", "type": "IsoDate", "required": true },
+        { "name": "updatedAt", "type": "IsoDate", "required": true }
+      ]
+    },
+    {
+      "name": "Reminder",
+      "table": "reminders",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "warrantyId", "type": "string", "required": true, "foreignKey": "Warranty.id" },
+        { "name": "offsetDays", "type": "number", "required": true },
+        { "name": "fireAt", "type": "IsoDate", "required": true, "computed": "Warranty.endDate - offsetDays" },
+        { "name": "notificationId", "type": "string", "required": false, "note": "Id devuelto por NotificationScheduler para cancelar o reprogramar" },
+        { "name": "status", "type": "ReminderStatus", "required": true },
+        { "name": "createdAt", "type": "IsoDate", "required": true }
+      ]
+    },
+    {
+      "name": "Claim",
+      "table": "claims",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "warrantyId", "type": "string", "required": true, "foreignKey": "Warranty.id" },
+        { "name": "issue", "type": "string", "required": true },
+        { "name": "status", "type": "ClaimStatus", "required": true },
+        { "name": "ticketNumber", "type": "string", "required": false },
+        { "name": "openedAt", "type": "IsoDate", "required": true },
+        { "name": "resolvedAt", "type": "IsoDate", "required": false },
+        { "name": "resolution", "type": "string", "required": false },
+        { "name": "updatedAt", "type": "IsoDate", "required": true }
+      ],
+      "notes": "La evidencia se adjunta vía Attachment."
+    },
+    {
+      "name": "Attachment",
+      "table": "attachments",
+      "fields": [
+        { "name": "id", "type": "string", "required": true, "primaryKey": true },
+        { "name": "ownerType", "type": "AttachmentOwner", "required": true },
+        { "name": "ownerId", "type": "string", "required": true, "foreignKey": "polymorphic (Product.id | Warranty.id | Claim.id según ownerType)" },
+        { "name": "kind", "type": "AttachmentKind", "required": true },
+        { "name": "fileUri", "type": "string", "required": true },
+        { "name": "fileName", "type": "string", "required": true },
+        { "name": "mimeType", "type": "string", "required": true },
+        { "name": "sizeBytes", "type": "number", "required": true },
+        { "name": "createdAt", "type": "IsoDate", "required": true }
+      ]
+    }
+  ],
+  "configuration": {
+    "name": "Settings",
+    "storage": "key-value (singleton, no es tabla)",
+    "relations": "ninguna",
+    "fields": [
+      { "name": "currency", "type": "CurrencyCode", "required": true },
+      { "name": "locale", "type": "string", "required": true },
+      { "name": "reminderOffsetsDays", "type": "number[]", "required": true, "example": [30, 7, 1] },
+      { "name": "notificationsEnabled", "type": "boolean", "required": true },
+      { "name": "theme", "type": "Theme", "required": true },
+      { "name": "expiringThresholdDays", "type": "number", "required": true, "example": 30 }
+    ]
+  },
+  "relationships": [
+    { "from": "Product", "to": "Category", "cardinality": "N:1", "via": "Product.categoryId" },
+    { "from": "Product", "to": "Store", "cardinality": "N:0..1", "via": "Product.storeId", "optional": true },
+    { "from": "Warranty", "to": "Product", "cardinality": "N:1", "via": "Warranty.productId" },
+    { "from": "Reminder", "to": "Warranty", "cardinality": "N:1", "via": "Reminder.warrantyId" },
+    { "from": "Claim", "to": "Warranty", "cardinality": "N:1", "via": "Claim.warrantyId" },
+    { "from": "Attachment", "to": ["Product", "Warranty", "Claim"], "cardinality": "N:1", "polymorphic": true, "via": "Attachment.ownerType + Attachment.ownerId" }
+  ],
+  "businessRules": [
+    "Warranty.endDate se calcula como startDate + durationMonths.",
+    "Reminder.fireAt se calcula como Warranty.endDate - offsetDays.",
+    "Reminder.notificationId guarda el id del NotificationScheduler para poder cancelar o reprogramar.",
+    "Solo se puede abrir un Claim si la garantía está vigente en ese momento.",
+    "Settings.expiringThresholdDays define cuándo una garantía se considera 'por vencer'.",
+    "Al crear un Product, Category.defaultWarrantyMonths puede usarse como duración sugerida de la garantía.",
+    "Borrar un Product borra en cascada sus Warranty, Reminder, Claim y Attachment."
+  ]
+}
