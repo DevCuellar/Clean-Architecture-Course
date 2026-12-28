@@ -17,6 +17,7 @@ import { useCategories } from '@/categories/presentation/hooks/use-categories';
 import { useStores, useCreateStore } from '@/stores/presentation/hooks/use-stores';
 import { useCreateProduct } from '@/products/presentation/hooks/use-products';
 import { useCreateWarranty } from '@/warranties/presentation/hooks/use-warranties';
+import { useCreateAttachment } from '@/attachments/presentation/hooks/use-attachments';
 import { useSettings } from '@/settings/presentation/hooks/use-settings';
 import { pickReceiptImage } from '@/attachments/presentation/lib/pick-receipt-image';
 import { useToday } from '@/shared/presentation/composition/container-context';
@@ -39,6 +40,7 @@ export default function NuevaCompraModal() {
   const createStore = useCreateStore();
   const createProduct = useCreateProduct();
   const createWarranty = useCreateWarranty();
+  const createAttachment = useCreateAttachment();
 
   // Al abrir el modal, arranca en la pantalla de fuente con la fecha de hoy y los meses por defecto.
   useEffect(() => {
@@ -120,6 +122,20 @@ export default function NuevaCompraModal() {
         startDate: form.date,
         durationMonths: form.months,
       });
+
+      // Si se eligió una imagen de recibo en la galería, la persistimos como Attachment del producto. El dominio
+      // valida MIME y tamaño; si falla, el catch de abajo muestra el error de "No se pudo guardar la compra".
+      if (form.receiptUri) {
+        await createAttachment.mutateAsync({
+          ownerType: 'product',
+          ownerId: product.id,
+          kind: 'receipt',
+          fileUri: form.receiptUri,
+          fileName: form.receiptName ?? 'recibo.jpg',
+          mimeType: form.receiptMime ?? 'image/jpeg',
+          sizeBytes: form.receiptSize ?? 0,
+        });
+      }
 
       flash(`Compra guardada · vence el ${formatDate(addMonths(form.date, form.months))}`);
       reset({ date: today, months: defaultWarrantyMonths });
