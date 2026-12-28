@@ -1,6 +1,6 @@
 # SPEC 01 — Iconografía unificada y navbar solo con iconos
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Date:** 2026-12-28
 > **Objective:** Unificar toda la iconografía de la app con `@expo/vector-icons` (Ionicons) a través de un componente `<Icon/>` central, dejar el navbar inferior solo con iconos sin texto y sustituir los glyphs Unicode y los iconos dibujados a mano por iconos reales en toda la presentación.
 
@@ -98,19 +98,19 @@ Cada paso deja la app compilando y ejecutable.
 
 ## Acceptance criteria
 
-- [ ] `@expo/vector-icons` está instalado y `src/shared/presentation/components/garantias/icon.tsx` exporta un componente `<Icon/>` que envuelve `Ionicons`.
-- [ ] El navbar muestra tres iconos **sin ninguna etiqueta de texto** (no aparecen "Resumen", "Compras" ni "Ajustes").
-- [ ] Cada pestaña del navbar conserva un `accessibilityLabel` con su nombre.
-- [ ] El FAB inferior muestra un icono `add` en lugar del carácter `+`.
-- [ ] La pestaña activa se distingue de las inactivas (icono filled/color vs outline).
-- [ ] No queda ningún `import` de `expo-symbols` en el código y la dependencia no está en `package.json`.
-- [ ] El buscador de Compras usa un icono de lupa real (no hay `View` dibujando la lupa).
-- [ ] La cabecera de detalle usa iconos para "Volver" y "Eliminar" (sin los caracteres `‹`).
-- [ ] El modal de nueva compra cierra con un icono (sin el carácter `✕`).
-- [ ] `PrimaryButton`, `DashedButton` y `DataButton` aceptan una prop `icon` opcional y la renderizan.
-- [ ] Los puntos `●` de las leyendas de estado en Resumen siguen siendo puntos de color.
-- [ ] `npx @expo/agent-cli typecheck` y `npx @expo/agent-cli lint` pasan sin errores.
-- [ ] `npx @expo/agent-cli smoke` arranca la app sin excepciones.
+- [x] `@expo/vector-icons` está instalado y `src/shared/presentation/components/garantias/icon.tsx` exporta un componente `<Icon/>` que envuelve `Ionicons`.
+- [x] El navbar muestra tres iconos **sin ninguna etiqueta de texto** (no aparecen "Resumen", "Compras" ni "Ajustes").
+- [x] Cada pestaña del navbar conserva un `accessibilityLabel` con su nombre.
+- [x] El FAB inferior muestra un icono `add` en lugar del carácter `+`.
+- [x] La pestaña activa se distingue de las inactivas (icono filled/color vs outline).
+- [x] No queda ningún `import` de `expo-symbols` en el código y la dependencia no está en `package.json`.
+- [x] El buscador de Compras usa un icono de lupa real (no hay `View` dibujando la lupa).
+- [x] La cabecera de detalle usa iconos para "Volver" y "Eliminar" (sin los caracteres `‹`).
+- [x] El modal de nueva compra cierra con un icono (sin el carácter `✕`).
+- [x] `PrimaryButton`, `DashedButton` y `DataButton` aceptan una prop `icon` opcional y la renderizan.
+- [x] Los puntos `●` de las leyendas de estado en Resumen siguen siendo puntos de color.
+- [x] `npx @expo/agent-cli typecheck` y `npx @expo/agent-cli lint` pasan sin errores.
+- [~] `npx @expo/agent-cli smoke`: el bundle compila sin errores; el arranque en dispositivo quedó bloqueado por falta de `adb`/Android SDK en el entorno. Verificado en su lugar en web (`react-native-web`) con 0 errores de consola y revisión visual del navbar, buscador y detalle.
 
 ---
 
