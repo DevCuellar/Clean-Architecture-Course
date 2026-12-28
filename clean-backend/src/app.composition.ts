@@ -4,29 +4,10 @@ import { dirname } from "node:path";
 import Database from "better-sqlite3";
 import { createExpressApp } from "./server/presentation/config/express.config.ts";
 import { createPublicRouter } from "./server/presentation/routes/public.routes.ts";
-import { SqliteUserRepository } from "./users/infraestructure/repositories/sqlite.user-repository.ts";
 import { CryptoIdGenerator } from "./shared/infraestructure/services/crypto.id-generator.ts";
-import { RegisterUserUseCase } from "./users/application/use-cases/register-user.use-case.ts";
-import { RegisterUserController } from "./users/presentation/controllers/register-user.controller.ts";
-import { createUsersRouter } from "./users/presentation/routes/user.routes.ts";
-import { FindUserByEmailController } from "./users/presentation/controllers/find-user-by-email.controller.ts";
-import { FindUserByEmailUseCase } from "./users/application/use-cases/find-user-by-email.use-case.ts";
-import { SqlitePaymentRepository } from "./payments/infraestructure/repositories/sqlite.payment-repository.ts";
-import { CreatePaymentUseCase } from "./payments/application/use-cases/create-payment.use-case.ts";
-import { FindPaymentByIdUseCase } from "./payments/application/use-cases/find-payment-by-id.use-case.ts";
-import { ListPaymentsUseCase } from "./payments/application/use-cases/list-payments.use-case.ts";
-import { CreatePaymentController } from "./payments/presentation/controllers/create-payment.controller.ts";
-import { FindPaymentByIdController } from "./payments/presentation/controllers/find-payment-by-id.controller.ts";
-import { ListPaymentsController } from "./payments/presentation/controllers/list-payments.controller.ts";
-import { createPaymentsRouter } from "./payments/presentation/routes/payment.routes.ts";
-import { SqliteProductRepository } from "./products/infraestructure/repositories/sqlite.product-repository.ts";
-import { CreateProductUseCase } from "./products/application/use-cases/create-product.use-case.ts";
-import { FindProductByIdUseCase } from "./products/application/use-cases/find-product-by-id.use-case.ts";
-import { ListProductsUseCase } from "./products/application/use-cases/list-products.use-case.ts";
-import { CreateProductController } from "./products/presentation/controllers/create-product.controller.ts";
-import { FindProductByIdController } from "./products/presentation/controllers/find-product-by-id.controller.ts";
-import { ListProductsController } from "./products/presentation/controllers/list-products.controller.ts";
-import { createProductsRouter } from "./products/presentation/routes/product.routes.ts";
+import { createUsersComposition } from "./users/users.composition.ts";
+import { createPaymentsComposition } from "./payments/payments.composition.ts";
+import { createProductsComposition } from "./products/products.composition.ts";
 
 
 
@@ -38,40 +19,20 @@ export function createApp() {
     const db = new Database(databasePath);
     db.pragma('journal_mode = WAL');
 
-    //! Repositorios
-    const userRepository = new SqliteUserRepository(db);
-    const paymentRepository = new SqlitePaymentRepository(db);
-    const productRepository = new SqliteProductRepository(db);
-
-    //! Servicios
+    //! Servicios compartidos
     const idGenerator = new CryptoIdGenerator();
 
-    //! Casos de uso
-    const registerUserUseCase = new RegisterUserUseCase(userRepository, idGenerator);
-    const findUserByEmailUseCase = new FindUserByEmailUseCase(userRepository);
-    const createPaymentUseCase = new CreatePaymentUseCase(paymentRepository, idGenerator);
-    const findPaymentByIdUseCase = new FindPaymentByIdUseCase(paymentRepository);
-    const listPaymentsUseCase = new ListPaymentsUseCase(paymentRepository);
-    const createProductUseCase = new CreateProductUseCase(productRepository, idGenerator);
-    const findProductByIdUseCase = new FindProductByIdUseCase(productRepository);
-    const listProductsUseCase = new ListProductsUseCase(productRepository);
-
-    //! Controladores
-    const registerUserController = new RegisterUserController(registerUserUseCase);
-    const findUserByEmailController = new FindUserByEmailController(findUserByEmailUseCase);
-    const createPaymentController = new CreatePaymentController(createPaymentUseCase);
-    const findPaymentByIdController = new FindPaymentByIdController(findPaymentByIdUseCase);
-    const listPaymentsController = new ListPaymentsController(listPaymentsUseCase);
-    const createProductController = new CreateProductController(createProductUseCase);
-    const findProductByIdController = new FindProductByIdController(findProductByIdUseCase);
-    const listProductsController = new ListProductsController(listProductsUseCase);
+    //! Composición por contexto
+    const { router: usersRouter } = createUsersComposition(db, idGenerator);
+    const { router: paymentsRouter } = createPaymentsComposition(db, idGenerator);
+    const { router: productsRouter } = createProductsComposition(db, idGenerator);
 
     //! Rutas de la app
     const router = Router();
     router.use('/', createPublicRouter());
-    router.use('/users', createUsersRouter(registerUserController, findUserByEmailController));
-    router.use('/payments', createPaymentsRouter(createPaymentController, findPaymentByIdController, listPaymentsController));
-    router.use('/products', createProductsRouter(createProductController, findProductByIdController, listProductsController));
+    router.use('/users', usersRouter);
+    router.use('/payments', paymentsRouter);
+    router.use('/products', productsRouter);
 
 
     return createExpressApp(router); //
