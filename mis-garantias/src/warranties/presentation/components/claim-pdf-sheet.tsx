@@ -54,7 +54,7 @@ export function ClaimPdfSheet({ visible, onClose, detail }: { visible: boolean; 
         </View>
       </View>
 
-      <PrimaryButton label="Compartir PDF" onPress={share} style={{ height: 52 }} />
+      <PrimaryButton icon="share-outline" label="Compartir PDF" onPress={share} style={{ height: 52 }} />
     </BottomSheet>
   );
 }

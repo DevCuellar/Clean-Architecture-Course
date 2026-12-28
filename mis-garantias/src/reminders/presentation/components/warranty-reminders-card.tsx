@@ -4,6 +4,7 @@
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { Toggle } from '@/shared/presentation/components/garantias/toggle';
 import { useRemindersByWarranty, useCreateReminder, useDeleteReminder } from '@/reminders/presentation/hooks/use-reminders';
 import { useSettings } from '@/settings/presentation/hooks/use-settings';
@@ -53,6 +54,7 @@ export function WarrantyRemindersCard({ warrantyId, endDate }: { warrantyId: str
 
         return (
           <View key={offset} style={[styles.row, index < offsets.length - 1 && styles.divider]}>
+            <Icon name={on ? 'notifications' : 'notifications-outline'} size={18} color={on ? Palette.green : Palette.textSecondary} />
             <View style={styles.text}>
               <Text style={styles.title}>{offset} días antes</Text>
               <Text style={styles.detail}>{detail}</Text>

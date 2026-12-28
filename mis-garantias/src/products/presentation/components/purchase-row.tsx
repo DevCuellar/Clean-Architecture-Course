@@ -4,6 +4,7 @@
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { StatusBadge } from '@/shared/presentation/components/garantias/status-badge';
 import { Font, Palette } from '@/shared/presentation/constants/garantias-theme';
 import type { PurchaseRow as PurchaseRowData } from '@/products/presentation/hooks/use-purchase-rows';
@@ -43,6 +44,8 @@ export function PurchaseRow({ row, onPress, variant = 'list', subtitle, showDivi
         <StatusBadge label={row.statusLabel} fg={row.statusFg} bg={row.statusBg} />
         <Text style={styles.due}>{row.dueText}</Text>
       </View>
+
+      <Icon name="chevron-forward" size={16} color={Palette.textSecondary} />
     </Pressable>
   );
 }

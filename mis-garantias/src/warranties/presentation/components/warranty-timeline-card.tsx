@@ -47,7 +47,7 @@ export function WarrantyTimelineCard({ detail, onExtend }: { detail: ProductDeta
         ))}
       </View>
 
-      <DashedButton label="+ Extender garantía" onPress={onExtend} />
+      <DashedButton icon="add" label="Extender garantía" onPress={onExtend} />
     </View>
   );
 }

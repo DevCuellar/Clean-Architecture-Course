@@ -92,7 +92,7 @@ export function ExtendWarrantySheet({ visible, onClose, detail }: { visible: boo
       <Text style={styles.preview}>{preview}</Text>
       {!!error && <Text style={styles.error}>{error}</Text>}
 
-      <PrimaryButton label="Agregar extensión" onPress={apply} />
+      <PrimaryButton icon="add" label="Agregar extensión" onPress={apply} />
     </BottomSheet>
   );
 }

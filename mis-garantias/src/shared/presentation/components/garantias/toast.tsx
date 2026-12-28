@@ -3,6 +3,7 @@
 
 import { StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { Font, Palette } from '@/shared/presentation/constants/garantias-theme';
 import { useToastStore } from '@/shared/presentation/stores/toast-store';
 
@@ -13,6 +14,7 @@ export function Toast() {
   return (
     <View style={styles.wrapper} pointerEvents="none">
       <View style={styles.toast}>
+        <Icon name="checkmark-circle" size={18} color={Palette.greenSoft} />
         <Text style={styles.text}>{message}</Text>
       </View>
     </View>
@@ -29,6 +31,9 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
   },
   toast: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     backgroundColor: Palette.ink,
     borderRadius: 14,
     paddingVertical: 13,
@@ -40,6 +45,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   text: {
+    flex: 1,
     fontFamily: Font.sans,
     color: Palette.inkInverse,
     fontSize: 14,
