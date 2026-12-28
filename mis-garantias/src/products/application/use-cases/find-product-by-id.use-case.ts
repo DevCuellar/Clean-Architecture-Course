@@ -1,0 +1,27 @@
+// Caso de uso: recupera un producto por su id y señala con NotFoundError cuando no existe. Reúne esa
+// lectura y la comprobación de existencia en un solo lugar, sin conocer HTTP ni el almacenamiento concreto;
+// sin él, cada adaptador repetiría la misma verificación.
+
+import { NotFoundError } from "../../../shared/domain/errors/domain.errors.ts";
+import type { Product } from "../../domain/entities/product.entity.ts";
+import type { ProductRepository } from "../../domain/repositories/product.repository.ts";
+
+export class FindProductByIdUseCase {
+
+    private readonly repository: ProductRepository;
+
+    constructor({ repository }: { repository: ProductRepository }) {
+        this.repository = repository;
+    }
+
+    async execute(id: string): Promise<Product> {
+        const product = await this.repository.findById(id);
+
+        if (!product) {
+            throw new NotFoundError('Producto no encontrado');
+        }
+
+        return product;
+    }
+
+}
