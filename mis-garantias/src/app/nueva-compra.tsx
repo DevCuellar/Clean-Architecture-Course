@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { PrimaryButton } from '@/shared/presentation/components/garantias/primary-button';
 import { Chip } from '@/shared/presentation/components/garantias/chip';
 import { useNewPurchaseStore, type NewPurchaseForm } from '@/products/presentation/stores/new-purchase-store';
@@ -209,16 +210,22 @@ function SourceStep({ onClose, onCamera, onGallery, onManual }: { onClose: () =>
     <View style={[styles.root, styles.sourcePad]}>
       <View style={styles.sourceHead}>
         <Text style={styles.sourceTitle}>Nueva compra</Text>
-        <Pressable style={styles.closeCircle} onPress={onClose}><Text style={styles.closeX}>✕</Text></Pressable>
+        <Pressable accessibilityLabel="Cerrar" style={styles.closeCircle} onPress={onClose}><Icon name="close" size={18} color={Palette.ink} /></Pressable>
       </View>
       <Text style={styles.sourceDesc}>Toma una foto del recibo y la leemos por ti: tienda, fecha y total.</Text>
       <Pressable style={styles.sourceDark} onPress={onCamera}>
-        <Text style={styles.sourceDarkTitle}>Cámara</Text>
-        <Text style={styles.sourceDarkSub}>Fotografía el recibo ahora</Text>
+        <Icon name="camera-outline" size={24} color={Palette.inkInverse} />
+        <View style={styles.sourceCardText}>
+          <Text style={styles.sourceDarkTitle}>Cámara</Text>
+          <Text style={styles.sourceDarkSub}>Fotografía el recibo ahora</Text>
+        </View>
       </Pressable>
       <Pressable style={styles.sourceLight} onPress={onGallery}>
-        <Text style={styles.sourceLightTitle}>Galería</Text>
-        <Text style={styles.sourceLightSub}>Elige una foto guardada</Text>
+        <Icon name="images-outline" size={24} color={Palette.ink} />
+        <View style={styles.sourceCardText}>
+          <Text style={styles.sourceLightTitle}>Galería</Text>
+          <Text style={styles.sourceLightSub}>Elige una foto guardada</Text>
+        </View>
       </Pressable>
       <Pressable onPress={onManual} style={styles.manual}><Text style={styles.manualText}>Ingresar a mano, sin recibo</Text></Pressable>
     </View>
@@ -455,21 +462,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeX: {
-    fontSize: 16,
-    color: Palette.ink,
-  },
   sourceDesc: {
     fontFamily: Font.sans,
     fontSize: 15,
     color: Palette.textTertiary,
   },
+  sourceCardText: {
+    flex: 1,
+    gap: 4,
+  },
   sourceDark: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
     backgroundColor: Palette.ink,
     borderRadius: 20,
     paddingVertical: 22,
     paddingHorizontal: 18,
-    gap: 4,
   },
   sourceDarkTitle: {
     fontFamily: Font.display,
@@ -483,13 +492,15 @@ const styles = StyleSheet.create({
     color: Palette.mutedOnDark,
   },
   sourceLight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
     backgroundColor: Palette.surface,
     borderWidth: 1,
     borderColor: Palette.borderStrong,
     borderRadius: 20,
     paddingVertical: 22,
     paddingHorizontal: 18,
-    gap: 4,
   },
   sourceLightTitle: {
     fontFamily: Font.display,
