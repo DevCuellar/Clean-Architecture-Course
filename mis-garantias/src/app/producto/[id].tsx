@@ -11,6 +11,7 @@ import { WarrantyRemindersCard } from '@/reminders/presentation/components/warra
 import { ExtendWarrantySheet } from '@/warranties/presentation/components/extend-warranty-sheet';
 import { ClaimPdfSheet } from '@/warranties/presentation/components/claim-pdf-sheet';
 import { DashedButton } from '@/shared/presentation/components/garantias/dashed-button';
+import { Icon } from '@/shared/presentation/components/garantias/icon';
 import { PrimaryButton } from '@/shared/presentation/components/garantias/primary-button';
 import { useProductDetail } from '@/warranties/presentation/hooks/use-product-detail';
 import { useDeleteProduct } from '@/products/presentation/hooks/use-products';
@@ -44,10 +45,11 @@ export default function ProductDetailScreen() {
         {/* Cabecera */}
         <View style={styles.headerRow}>
           <Pressable style={styles.backButton} onPress={() => router.back()}>
-            <Text style={styles.backChevron}>‹</Text>
+            <Icon name="chevron-back" size={18} color={Palette.ink} />
             <Text style={styles.backText}>Volver</Text>
           </Pressable>
-          <Pressable onPress={onDelete}>
+          <Pressable style={styles.deleteButton} onPress={onDelete}>
+            <Icon name="trash-outline" size={15} color={Palette.redInk} />
             <Text style={styles.delete}>Eliminar</Text>
           </Pressable>
         </View>
@@ -74,7 +76,7 @@ export default function ProductDetailScreen() {
               </View>
             </View>
           ) : (
-            <DashedButton label="Sin recibo · Adjuntar foto" onPress={() => flash('Adjuntar recibo no disponible en esta demo')} style={styles.attach} />
+            <DashedButton icon="camera-outline" label="Sin recibo · Adjuntar foto" onPress={() => flash('Adjuntar recibo no disponible en esta demo')} style={styles.attach} />
           )}
         </View>
 
@@ -86,7 +88,7 @@ export default function ProductDetailScreen() {
           </View>
         )}
 
-        <PrimaryButton label="Exportar PDF para reclamo" onPress={() => setSheet('pdf')} />
+        <PrimaryButton icon="document-text-outline" label="Exportar PDF para reclamo" onPress={() => setSheet('pdf')} />
       </ScrollView>
 
       <ExtendWarrantySheet visible={sheet === 'extend'} onClose={() => setSheet(null)} detail={detail} />
@@ -123,15 +125,15 @@ const styles = StyleSheet.create({
     borderColor: Palette.borderStrong,
     borderRadius: 999,
   },
-  backChevron: {
-    fontSize: 20,
-    lineHeight: 22,
-    color: Palette.ink,
-  },
   backText: {
     fontFamily: Font.sans,
     fontSize: 14,
     color: Palette.ink,
+  },
+  deleteButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
   delete: {
     fontFamily: Font.sans,
