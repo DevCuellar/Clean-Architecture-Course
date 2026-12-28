@@ -2,10 +2,14 @@
 // y, al lado, el botón "+" (FAB) que abre el modal de nueva compra. Reproduce la navegación inferior del
 // prototipo. Las tres rutas de pestaña viven en esta carpeta; el FAB no es una pestaña, navega a /nueva-compra.
 
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Font, Palette } from '@/shared/presentation/constants/garantias-theme';
+import { Icon } from '@/shared/presentation/components/garantias/icon';
+import { Palette } from '@/shared/presentation/constants/garantias-theme';
+
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 // Subconjunto de las props que el Tabs de expo-router pasa al tabBar y que esta barra usa. Se tipa en local
 // para no depender de los tipos internos de react-navigation.
@@ -14,10 +18,12 @@ interface TabBarProps {
   navigateToTab: (routeKey: string) => void;
 }
 
-const TABS: Record<string, { label: string; glyph: string }> = {
-  index: { label: 'Resumen', glyph: '◐' },
-  compras: { label: 'Compras', glyph: '≡' },
-  ajustes: { label: 'Ajustes', glyph: '⚙' },
+// El navbar muestra solo iconos (sin etiqueta de texto): la pestaña activa usa el icono "filled" y las
+// inactivas el "outline". El nombre se conserva en accessibilityLabel para lectores de pantalla.
+const TABS: Record<string, { label: string; active: IconName; inactive: IconName }> = {
+  index: { label: 'Resumen', active: 'grid', inactive: 'grid-outline' },
+  compras: { label: 'Compras', active: 'receipt', inactive: 'receipt-outline' },
+  ajustes: { label: 'Ajustes', active: 'settings', inactive: 'settings-outline' },
 };
 
 function FloatingTabBar({ state, navigateToTab }: TabBarProps) {
@@ -38,17 +44,21 @@ function FloatingTabBar({ state, navigateToTab }: TabBarProps) {
           return (
             <Pressable
               key={route.key}
+              accessibilityLabel={meta.label}
               onPress={onPress}
               style={[styles.tab, { backgroundColor: focused ? Palette.ink : 'transparent' }]}>
-              <Text style={[styles.glyph, { color: focused ? Palette.inkInverse : Palette.textTertiary }]}>{meta.glyph}</Text>
-              <Text style={[styles.tabLabel, { color: focused ? Palette.inkInverse : Palette.textTertiary }]}>{meta.label}</Text>
+              <Icon
+                name={focused ? meta.active : meta.inactive}
+                size={22}
+                color={focused ? Palette.inkInverse : Palette.textTertiary}
+              />
             </Pressable>
           );
         })}
       </View>
 
       <Pressable accessibilityLabel="Nueva compra" style={styles.fab} onPress={() => router.push('/nueva-compra')}>
-        <Text style={styles.fabPlus}>+</Text>
+        <Icon name="add" size={30} color={Palette.inkInverse} />
       </Pressable>
     </View>
   );
@@ -95,18 +105,6 @@ const styles = StyleSheet.create({
     height: 50,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
-  },
-  glyph: {
-    fontFamily: Font.mono,
-    fontWeight: '500',
-    fontSize: 15,
-    lineHeight: 16,
-  },
-  tabLabel: {
-    fontFamily: Font.sans,
-    fontSize: 11,
-    fontWeight: '500',
   },
   fab: {
     width: 60,
@@ -120,11 +118,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowRadius: 24,
     elevation: 8,
-  },
-  fabPlus: {
-    color: Palette.inkInverse,
-    fontSize: 30,
-    fontWeight: '300',
-    lineHeight: 34,
   },
 });
