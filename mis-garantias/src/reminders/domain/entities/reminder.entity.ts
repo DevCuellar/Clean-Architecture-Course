@@ -64,6 +64,31 @@ export class Reminder {
 
         return new Reminder(id, fields, createdAt);
     }
+
+    // Reconstituye un Reminder a partir de datos ya validados que vienen de la base de datos. No recalcula
+    // fireAt: lo restaura tal cual se guardó, junto al resto de campos y su createdAt real. create() es para
+    // altas nuevas; fromPersistence es el puerto que usa el mapper al leer una fila.
+    static fromPersistence(data: PersistedReminderData): Reminder {
+        return new Reminder(data.id, {
+            warrantyId: data.warrantyId,
+            offsetDays: data.offsetDays,
+            fireAt: data.fireAt,
+            status: data.status,
+            notificationId: data.notificationId,
+        }, data.createdAt);
+    }
+}
+
+// Forma persistida de un Reminder: todos los campos tal como se almacenan, incluidos fireAt y createdAt. La
+// construye el mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedReminderData {
+    id: string;
+    warrantyId: string;
+    offsetDays: number;
+    fireAt: IsoDate;
+    status: ReminderStatus;
+    notificationId?: string;
+    createdAt: IsoDate;
 }
 
 interface ReminderFields {

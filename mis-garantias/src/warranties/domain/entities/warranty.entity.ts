@@ -106,6 +106,25 @@ export class Warranty {
         return new Warranty(id, fields, { createdAt: timestamp, updatedAt: timestamp });
     }
 
+    // Reconstituye una Warranty a partir de datos ya validados que vienen de la base de datos. No revalida ni
+    // recalcula endDate: restaura los campos tal cual se guardaron (endDate incluido) y las marcas de tiempo
+    // reales. create() es para altas nuevas; fromPersistence es el puerto que usa el mapper al leer una fila.
+    static fromPersistence(data: PersistedWarrantyData): Warranty {
+        return new Warranty(data.id, {
+            productId: data.productId,
+            type: data.type,
+            provider: data.provider,
+            startDate: data.startDate,
+            durationMonths: data.durationMonths,
+            endDate: data.endDate,
+            isArchived: data.isArchived,
+            policyNumber: data.policyNumber,
+            coverage: data.coverage,
+            contactPhone: data.contactPhone,
+            contactEmail: data.contactEmail,
+        }, { createdAt: data.createdAt, updatedAt: data.updatedAt });
+    }
+
     // Deriva el estado de la garantía en una fecha dada. thresholdDays define cuántos días antes del fin
     // se considera "por vencer" (viene de Settings.expiringThresholdDays).
     getStatus(today: IsoDate, thresholdDays: number): WarrantyStatus {
@@ -117,6 +136,25 @@ export class Warranty {
     isExpired(today: IsoDate): boolean {
         return compareIsoDate(today, this.endDate) > 0;
     }
+}
+
+// Forma persistida de una Warranty: todos los campos tal como se almacenan, incluidos endDate y las marcas
+// de tiempo. La construye el mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedWarrantyData {
+    id: string;
+    productId: string;
+    type: WarrantyType;
+    provider: string;
+    startDate: IsoDate;
+    durationMonths: number;
+    endDate: IsoDate;
+    isArchived: boolean;
+    policyNumber?: string;
+    coverage?: string;
+    contactPhone?: string;
+    contactEmail?: string;
+    createdAt: IsoDate;
+    updatedAt: IsoDate;
 }
 
 interface WarrantyFields {

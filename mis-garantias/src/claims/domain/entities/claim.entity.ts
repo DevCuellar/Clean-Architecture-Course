@@ -90,6 +90,35 @@ export class Claim {
 
         return new Claim(id, fields, updatedAt);
     }
+
+    // Reconstituye un Claim a partir de datos ya validados que vienen de la base de datos. No revalida la
+    // vigencia de la garantía ni el estado: restaura los campos tal cual se guardaron, con su updatedAt real.
+    // create() es para altas nuevas; fromPersistence es el puerto que usa el mapper al leer una fila.
+    static fromPersistence(data: PersistedClaimData): Claim {
+        return new Claim(data.id, {
+            warrantyId: data.warrantyId,
+            issue: data.issue,
+            status: data.status,
+            openedAt: data.openedAt,
+            resolvedAt: data.resolvedAt,
+            ticketNumber: data.ticketNumber,
+            resolution: data.resolution,
+        }, data.updatedAt);
+    }
+}
+
+// Forma persistida de un Claim: todos los campos tal como se almacenan, incluido updatedAt. La construye el
+// mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedClaimData {
+    id: string;
+    warrantyId: string;
+    issue: string;
+    status: ClaimStatus;
+    openedAt: IsoDate;
+    resolvedAt?: IsoDate;
+    ticketNumber?: string;
+    resolution?: string;
+    updatedAt: IsoDate;
 }
 
 interface ClaimFields {

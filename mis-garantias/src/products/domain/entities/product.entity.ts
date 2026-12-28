@@ -82,6 +82,42 @@ export class Product {
 
         return new Product(id, fields, { createdAt: timestamp, updatedAt: timestamp });
     }
+
+    // Reconstituye un Product a partir de datos ya validados que vienen de la base de datos. No revalida ni
+    // recalcula: restaura los campos tal cual se guardaron (incluidos createdAt y updatedAt reales). Es el
+    // puerto que usa el mapper de infraestructura; create() es para altas nuevas, fromPersistence para lecturas.
+    static fromPersistence(data: PersistedProductData): Product {
+        return new Product(data.id, {
+            name: data.name,
+            categoryId: data.categoryId,
+            purchaseDate: data.purchaseDate,
+            purchasePrice: data.purchasePrice,
+            brand: data.brand,
+            model: data.model,
+            serialNumber: data.serialNumber,
+            storeId: data.storeId,
+            imageUri: data.imageUri,
+            notes: data.notes,
+        }, { createdAt: data.createdAt, updatedAt: data.updatedAt });
+    }
+}
+
+// Forma persistida de un Product: todos los campos tal como se almacenan, incluidos los derivados y las
+// marcas de tiempo. La construye el mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedProductData {
+    id: string;
+    name: string;
+    categoryId: string;
+    purchaseDate: IsoDate;
+    purchasePrice?: Money;
+    brand?: string;
+    model?: string;
+    serialNumber?: string;
+    storeId?: string;
+    imageUri?: string;
+    notes?: string;
+    createdAt: IsoDate;
+    updatedAt: IsoDate;
 }
 
 interface ProductFields {

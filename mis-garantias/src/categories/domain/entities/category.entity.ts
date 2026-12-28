@@ -58,4 +58,29 @@ export class Category {
 
         return new Category(id, { name: cleanName, icon: cleanIcon, color: cleanColor, defaultWarrantyMonths, isSystem }, createdAt);
     }
+
+    // Reconstituye una Category a partir de datos ya validados que vienen de la base de datos. No revalida el
+    // color ni los meses: restaura los campos tal cual se guardaron, con su createdAt real. create() es para
+    // altas nuevas; fromPersistence es el puerto que usa el mapper al leer una fila.
+    static fromPersistence(data: PersistedCategoryData): Category {
+        return new Category(data.id, {
+            name: data.name,
+            icon: data.icon,
+            color: data.color,
+            defaultWarrantyMonths: data.defaultWarrantyMonths,
+            isSystem: data.isSystem,
+        }, data.createdAt);
+    }
+}
+
+// Forma persistida de una Category: todos los campos tal como se almacenan, incluido createdAt. La construye
+// el mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedCategoryData {
+    id: string;
+    name: string;
+    icon: string;
+    color: string;
+    defaultWarrantyMonths: number;
+    isSystem: boolean;
+    createdAt: IsoDate;
 }

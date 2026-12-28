@@ -65,6 +65,31 @@ export class Settings {
             expiringThresholdDays: input.expiringThresholdDays,
         });
     }
+
+    // Reconstituye la configuración a partir de datos ya validados que vienen de la base de datos. No revalida:
+    // restaura los campos tal cual se guardaron. create() es para la configuración inicial o un cambio del
+    // usuario; fromPersistence es el puerto que usa el mapper al leer la fila singleton.
+    static fromPersistence(data: PersistedSettingsData): Settings {
+        return new Settings({
+            currency: data.currency,
+            locale: data.locale,
+            reminderOffsetsDays: data.reminderOffsetsDays,
+            notificationsEnabled: data.notificationsEnabled,
+            theme: data.theme,
+            expiringThresholdDays: data.expiringThresholdDays,
+        });
+    }
+}
+
+// Forma persistida de la configuración: los mismos campos que CreateSettingsData (no hay id ni derivados). La
+// construye el mapper al leer la fila singleton y se la pasa a fromPersistence.
+export interface PersistedSettingsData {
+    currency: CurrencyCode;
+    locale: string;
+    reminderOffsetsDays: number[];
+    notificationsEnabled: boolean;
+    theme: Theme;
+    expiringThresholdDays: number;
 }
 
 interface SettingsFields {

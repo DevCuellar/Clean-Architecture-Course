@@ -86,6 +86,35 @@ export class Attachment {
             sizeBytes: input.sizeBytes,
         }, createdAt);
     }
+
+    // Reconstituye un Attachment a partir de datos ya validados que vienen de la base de datos. No revalida el
+    // MIME ni el tamaño: restaura los campos tal cual se guardaron, con su createdAt real. create() es para
+    // altas nuevas; fromPersistence es el puerto que usa el mapper al leer una fila.
+    static fromPersistence(data: PersistedAttachmentData): Attachment {
+        return new Attachment(data.id, {
+            ownerType: data.ownerType,
+            ownerId: data.ownerId,
+            kind: data.kind,
+            fileUri: data.fileUri,
+            fileName: data.fileName,
+            mimeType: data.mimeType,
+            sizeBytes: data.sizeBytes,
+        }, data.createdAt);
+    }
+}
+
+// Forma persistida de un Attachment: todos los campos tal como se almacenan, incluido createdAt. La construye
+// el mapper al leer una fila y se la pasa a fromPersistence.
+export interface PersistedAttachmentData {
+    id: string;
+    ownerType: AttachmentOwner;
+    ownerId: string;
+    kind: AttachmentKind;
+    fileUri: string;
+    fileName: string;
+    mimeType: string;
+    sizeBytes: number;
+    createdAt: IsoDate;
 }
 
 // Solo se admiten imágenes o PDF.
