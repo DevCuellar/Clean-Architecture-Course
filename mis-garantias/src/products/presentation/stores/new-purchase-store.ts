@@ -14,6 +14,10 @@ export interface NewPurchaseForm {
   categoryId: string;
   months: number;
   receipt: boolean;
+  receiptUri?: string;
+  receiptName?: string;
+  receiptMime?: string;
+  receiptSize?: number;
 }
 
 export type NewPurchaseErrors = Partial<Record<keyof NewPurchaseForm, string>>;
@@ -26,6 +30,10 @@ const emptyForm = (): NewPurchaseForm => ({
   categoryId: '',
   months: 12,
   receipt: false,
+  receiptUri: undefined,
+  receiptName: undefined,
+  receiptMime: undefined,
+  receiptSize: undefined,
 });
 
 interface NewPurchaseState {
