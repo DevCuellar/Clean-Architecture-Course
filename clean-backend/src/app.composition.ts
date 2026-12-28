@@ -11,7 +11,7 @@ import { RegisterUserController } from "./users/presentation/controllers/registe
 import { createUsersRouter } from "./users/presentation/routes/user.routes.ts";
 import { FindUserByEmailController } from "./users/presentation/controllers/find-user-by-email.controller.ts";
 import { FindUserByEmailUseCase } from "./users/application/use-cases/find-user-by-email.use-case.ts";
-import { InMemoryPaymentRepository } from "./payments/infraestructure/repositories/in-memory.payment-repository.ts";
+import { SqlitePaymentRepository } from "./payments/infraestructure/repositories/sqlite.payment-repository.ts";
 import { CreatePaymentUseCase } from "./payments/application/use-cases/create-payment.use-case.ts";
 import { FindPaymentByIdUseCase } from "./payments/application/use-cases/find-payment-by-id.use-case.ts";
 import { ListPaymentsUseCase } from "./payments/application/use-cases/list-payments.use-case.ts";
@@ -19,7 +19,7 @@ import { CreatePaymentController } from "./payments/presentation/controllers/cre
 import { FindPaymentByIdController } from "./payments/presentation/controllers/find-payment-by-id.controller.ts";
 import { ListPaymentsController } from "./payments/presentation/controllers/list-payments.controller.ts";
 import { createPaymentsRouter } from "./payments/presentation/routes/payment.routes.ts";
-import { InMemoryProductRepository } from "./products/infraestructure/repositories/in-memory.product-repository.ts";
+import { SqliteProductRepository } from "./products/infraestructure/repositories/sqlite.product-repository.ts";
 import { CreateProductUseCase } from "./products/application/use-cases/create-product.use-case.ts";
 import { FindProductByIdUseCase } from "./products/application/use-cases/find-product-by-id.use-case.ts";
 import { ListProductsUseCase } from "./products/application/use-cases/list-products.use-case.ts";
@@ -40,8 +40,8 @@ export function createApp() {
 
     //! Repositorios
     const userRepository = new SqliteUserRepository(db);
-    const paymentRepository = new InMemoryPaymentRepository();
-    const productRepository = new InMemoryProductRepository();
+    const paymentRepository = new SqlitePaymentRepository(db);
+    const productRepository = new SqliteProductRepository(db);
 
     //! Servicios
     const idGenerator = new CryptoIdGenerator();
