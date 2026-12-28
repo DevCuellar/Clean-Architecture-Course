@@ -33,7 +33,13 @@
           "imageWidth": 76
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mis Garantías accede a tus fotos para que adjuntes la imagen del recibo de tus compras."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
