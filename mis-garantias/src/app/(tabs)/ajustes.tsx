@@ -135,9 +135,9 @@ export default function AjustesScreen() {
       <View style={styles.group}>
         <Text style={styles.groupLabel}>Tus datos</Text>
         <View style={styles.card}>
-          <DataButton label="Crear respaldo" trailing={`${rows.length} compras`} divider onPress={() => flash('Respaldo exportado · ' + rows.length + ' compras')} />
-          <DataButton label="Restaurar respaldo…" divider onPress={() => flash('Selecciona un archivo de respaldo')} />
-          <DataButton label="Restaurar datos de ejemplo" destructive onPress={restoreSample} />
+          <DataButton icon="cloud-upload-outline" label="Crear respaldo" trailing={`${rows.length} compras`} divider onPress={() => flash('Respaldo exportado · ' + rows.length + ' compras')} />
+          <DataButton icon="cloud-download-outline" label="Restaurar respaldo…" divider onPress={() => flash('Selecciona un archivo de respaldo')} />
+          <DataButton icon="refresh-outline" label="Restaurar datos de ejemplo" destructive onPress={restoreSample} />
         </View>
       </View>
     </Screen>
