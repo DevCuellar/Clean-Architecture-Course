@@ -1,10 +1,10 @@
 // Store de Zustand para el flujo de "Nueva compra" (FAB +). Guarda el paso actual del asistente (fuente /
-// cámara / galería / leyendo / formulario), los campos del formulario y los errores de validación. Es estado
+// cámara / leyendo / formulario), los campos del formulario y los errores de validación. Es estado
 // de interacción del asistente; la validación definitiva y la persistencia las hace el caso de uso de dominio.
 
 import { create } from 'zustand';
 
-export type NewPurchaseStep = 'fuente' | 'camara' | 'galeria' | 'leyendo' | 'form';
+export type NewPurchaseStep = 'fuente' | 'camara' | 'leyendo' | 'form';
 
 export interface NewPurchaseForm {
   product: string;

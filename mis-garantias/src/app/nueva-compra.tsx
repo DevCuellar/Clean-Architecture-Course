@@ -131,7 +131,6 @@ export default function NuevaCompraModal() {
 
   if (step === 'fuente') return <SourceStep onClose={close} onCamera={() => setStep('camara')} onGallery={pickGallery} onManual={() => setStep('form')} />;
   if (step === 'camara') return <CameraStep onBack={() => setStep('fuente')} onCapture={() => setStep('leyendo')} />;
-  if (step === 'galeria') return <GalleryStep onBack={() => setStep('fuente')} onPick={() => setStep('leyendo')} />;
   if (step === 'leyendo') return <ReadingStep />;
 
   // Paso formulario
@@ -269,27 +268,6 @@ function CameraStep({ onBack, onCapture }: { onBack: () => void; onCapture: () =
       </View>
       <View style={styles.shutterWrap}>
         <Pressable style={styles.shutter} onPress={onCapture}><View style={styles.shutterInner} /></Pressable>
-      </View>
-    </View>
-  );
-}
-
-// ───────────────────────── Paso: galería (simulada) ─────────────────────────
-function GalleryStep({ onBack, onPick }: { onBack: () => void; onPick: () => void }) {
-  const colors = ['#6B6458', '#8A8172', '#4F4A42', '#A39886', '#5E584E', '#7A7265', '#94897A', '#565047', '#837A6C'];
-  return (
-    <View style={[styles.root, styles.galleryPad]}>
-      <View style={styles.galleryHead}>
-        <Pressable onPress={onBack}><Text style={styles.cancel}>Cancelar</Text></Pressable>
-        <Text style={styles.galleryTitle}>Fotos recientes</Text>
-        <View style={{ width: 60 }} />
-      </View>
-      <View style={styles.galleryGrid}>
-        {colors.map((bg, i) => (
-          <Pressable key={i} style={[styles.galleryCell, { backgroundColor: bg }]} onPress={onPick}>
-            <View style={styles.galleryPhoto} />
-          </Pressable>
-        ))}
       </View>
     </View>
   );
@@ -620,40 +598,6 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: 34,
     backgroundColor: '#fff',
-  },
-  // Galería
-  galleryPad: {
-    paddingTop: 62,
-    paddingHorizontal: 20,
-    paddingBottom: 40,
-    gap: 16,
-  },
-  galleryHead: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  galleryTitle: {
-    fontFamily: Font.display,
-    fontWeight: '600',
-    fontSize: 17,
-    color: Palette.ink,
-  },
-  galleryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 4,
-  },
-  galleryCell: {
-    width: '32.4%',
-    aspectRatio: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  galleryPhoto: {
-    width: '46%',
-    height: '72%',
-    backgroundColor: '#F7F5EF',
   },
   // Leyendo
   readingRoot: {
